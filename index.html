@@ -1,11 +1,11 @@
 <!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Розы для тебя</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#000;color:white;overflow:hidden;font-family:Arial,sans-serif;touch-action:none}main{position:absolute;inset:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);margin:auto;max-width:620px}canvas{width:100%;height:88%;display:block}button{background:none;color:#f6d2d6;border:0;width:100%;height:9%;font:italic clamp(14px,2.2vh,22px) Georgia;cursor:pointer}</style>
-<main><canvas aria-label="Букет красных роз из цифр и комплиментов. Проведи пальцем, чтобы повернуть"></canvas><button title="Собрать заново">Для тебя ♡</button></main>
+*{box-sizing:border-box}body{margin:0;background:#000;color:white;overflow:hidden;font-family:Arial,sans-serif;touch-action:none}main{position:absolute;inset:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);margin:auto;max-width:620px}canvas{width:100%;height:100%;display:block}</style>
+<main><canvas aria-label="Букет красных роз из цифр и комплиментов. Проведи пальцем, чтобы повернуть"></canvas></main>
 <script>
-const cv=document.querySelector('canvas'),g=cv.getContext('2d',{alpha:false}),msg=document.querySelector('button');
+const cv=document.querySelector('canvas'),g=cv.getContext('2d',{alpha:false});
 const words='лучшая любимая красивая вайбовая булочка сладенькая нежная родная'.split(' ');
-let seed=523,r=()=>((seed=seed*16807%2147483647)/2147483647),{sin,cos,PI}=Math,T=2*PI,flowers=[],green=[],dust=[],angle=0,start=performance.now(),last=start,drag=null,prev=-1;
+let seed=523,r=()=>((seed=seed*16807%2147483647)/2147483647),{sin,cos,PI}=Math,T=2*PI,flowers=[],green=[],dust=[],angle=0,start=performance.now(),last=start,drag=null;
 function fragment(n){let w=words[Math.floor(r()*8)],a=Math.floor(r()*(w.length-n+1));return w.slice(a,a+n)}
 function point(x,y,z,c,size=5,n=1){return {x,y,z,c,size,w:fragment(n),a:r()*T,d:90+330*r(),t:r()*.72}}
 for(let i=0;i<54;i++)dust.push(point(r()*420-210,r()*620,0,'#ffd3da',8,r()<.3?2:1))
@@ -65,9 +65,8 @@ function frame(now){
  if(t>1){g.globalAlpha=Math.min(.96,(t-1)*.86);g.fillStyle='#060001';g.beginPath();g.ellipse(0,10,49,39,0,0,T);g.fill()}
  if(t<2.5){for(let p of o.P)draw(p,p.x,p.y,t,.89+o.z*.0008)}else{g.globalAlpha=.89+o.z*.0008;g.drawImage(o.img,-72,-72,144,144)}g.restore()
  }
- let n=Math.floor(t/2.6);if(n!==prev){prev=n;msg.textContent=n===0?'Для тебя ♡':['Ты у меня самая любимая ♡','Лучшая, красивая, родная','Моя сладенькая булочка ♡','Такая нежная и вайбовая'][(n-1)%4]}
 }
-cv.onpointerdown=e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(drag!==null){angle+=(e.clientX-drag)*.012;drag=e.clientX}};cv.onpointerup=cv.onpointercancel=()=>drag=null;msg.onclick=()=>{start=performance.now();prev=-1};requestAnimationFrame(frame)
+cv.onpointerdown=e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(drag!==null){angle+=(e.clientX-drag)*.012;drag=e.clientX}};cv.onpointerup=cv.onpointercancel=()=>drag=null;requestAnimationFrame(frame)
 </script>
 <script async src="https://telegram.org/js/telegram-web-app.js" onload="const app=window.Telegram.WebApp;app.ready();app.expand();if(app.isVersionAtLeast('6.1'))app.setHeaderColor('#000000')"></script></html>
 
